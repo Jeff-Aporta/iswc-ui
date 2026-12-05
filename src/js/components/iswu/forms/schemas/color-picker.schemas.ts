@@ -6,7 +6,7 @@
  * entradas marcadas con TODO cuando se quiera validación runtime.
  */
 import { z } from "zod";
-import type { IswcFormControlEventos } from "@jeff-aporta/iswc-base/core/schemas/iswc-form-control.schemas.js";
+import type { IswcFormControlEventos } from "@jeff-aporta/iswc-base/core/schemas/iswc-form-control.schemas.ts";
 
 const EyeDropperConstructorSchema = z.object({
   new: z.function({ input: [], output: z.unknown() /* TODO: ref EyeDropperInterface */ }),

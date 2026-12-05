@@ -1,8 +1,8 @@
 // @contexto INDICE.md · src/components/feedback/tooltip.md
-import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.js';
+import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 
-import '@jeff-aporta/iswc-base/components/helpers/floating.js';
+import '@jeff-aporta/iswc-base/components/helpers/floating.min.mjs';
 import css from 'iswc:css';
 import type { TooltipEventos } from './schemas/tooltip.schemas.js';
 
@@ -64,6 +64,7 @@ import type { TooltipEventos } from './schemas/tooltip.schemas.js';
     static override tag = 'iswc-tooltip';
     declare static events: TooltipEventos;
     static override css = css;
+
 
     static override observed = [...OBSERVED, 'max-width', 'arrow-size', 'arrow-color'];
 

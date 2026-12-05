@@ -1,8 +1,8 @@
 // @contexto INDICE.md · src/components/navigation/tab-group.md
-import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.js';
-import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.js';
-import { observarIdioma, resolverLocale, termino } from '@jeff-aporta/iswc-base/core/localize.js';
+import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
+import { observarIdioma, resolverLocale, termino } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 
 import { readUrlNav, readUrlTabs, writeUrlNav, writeUrlTab } from './utils/url-nav.js';
 import css from 'iswc:css';

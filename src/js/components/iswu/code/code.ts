@@ -30,17 +30,17 @@
  * `format` / `formatConfig` — JSON estilo Prettier:
  *   { tabWidth, useTabs, printWidth, semi, singleQuote, trailingComma, endOfLine }
  */
-import { emit, upgradeProperties, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { IswcReactive, prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.js';
-import { setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.js';
-import { listLanguages, registerLanguage, resolveLanguage, inferLanguage, softFormat, softFormatMode } from '@jeff-aporta/iswc-base/core/code.js';
+import { emit, upgradeProperties, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { IswcReactive, prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
+import { setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { listLanguages, registerLanguage, resolveLanguage, inferLanguage, softFormat, softFormatMode } from '@jeff-aporta/iswc-base/core/code.min.mjs';
 import { formatCode, normalizeFormatConfig, DEFAULT_FORMAT } from './utils/code-format.js';
 import { applyThemeConfig, brandMonoTheme, parseThemeConfig } from './utils/code-theme.js';
 import type { CodeThemeConfig } from './schemas/code-theme.schemas.js';
 import {
   code2json, json2code, parseCodeDocument, normalizeMark, rebaseMarks,
 } from './utils/code-model.js';
-import { tokenizeCode, lineToHtml, tokenClass, escapeHtml, tokensToText } from '@jeff-aporta/iswc-base/core/code-highlight.js';
+import { tokenizeCode, lineToHtml, tokenClass, escapeHtml, tokensToText } from '@jeff-aporta/iswc-base/core/code-highlight.min.mjs';
 import '../feedback/tooltip';
 import type { CodeMark, CodeDocument, CodeDocOpts, CodeFormatConfig, CodeLangDef, IswcTooltipEl, HighlightLine, HighlightResult } from "./schemas/code.schemas.js";
 import css from 'iswc:css';

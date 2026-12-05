@@ -12,7 +12,7 @@
  *
  *   el.preview = new SomeComponentPreview();
  */
-import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.js';
+import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import { renderDefinition } from '@jeff-aporta/iswc-base/previews/_kit/render.js';
 import './drawer.js';
 import type {
@@ -20,7 +20,7 @@ import type {
   PreviewMountContext,
 } from '@jeff-aporta/iswc-base/previews/_kit/schemas/preview.schemas.js';
 import type { DrawerEl } from "./schemas/preview-component.schemas.js";
-import { IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+import { IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import type { PreviewComponentEventos } from './schemas/preview-component.schemas.js';
 
 /** Ancho a partir del cual el TOC deja de caber al lado del contenido. */

@@ -1,13 +1,13 @@
 // @contexto INDICE.md · src/components/forms/combobox.md
-import { placementHaciaCentro } from '@jeff-aporta/iswc-base/core/position.js';
-import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.js';
-import type { Validez } from '@jeff-aporta/iswc-base/core/schemas/iswc-form-control.schemas.js';
+import { placementHaciaCentro } from '@jeff-aporta/iswc-base/core/position.min.mjs';
+import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
+import type { Validez } from '@jeff-aporta/iswc-base/core/schemas/iswc-form-control.schemas.ts';
 import './option.js';
 import css from 'iswc:css';
-import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.js';
-import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.js';
-import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.js';
+import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
+import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
+import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import type { ComboboxEventos } from './schemas/combobox.schemas.js';
 
 /**

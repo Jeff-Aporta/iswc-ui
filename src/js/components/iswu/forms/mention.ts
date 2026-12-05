@@ -1,9 +1,9 @@
 // @contexto INDICE.md · src/components/forms/mention.md
-import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.js';
+import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
 import './input.js';
 import css from 'iswc:css';
-import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.js';
+import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import type { MentionEventos } from './schemas/mention.schemas.js';
 
 /**

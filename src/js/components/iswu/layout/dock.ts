@@ -1,6 +1,6 @@
 // @contexto INDICE.md · src/components/layout/dock.md
-import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.js';
+import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import css from 'iswc:css';
 import type { DockEventos } from './schemas/dock.schemas.js';
 

@@ -7,7 +7,7 @@
  * indentación, ancho, comillas, punto y coma (JS), pretty HTML.
  */
 
-import { prettyHtml, softFormat, dedent, formatDiff } from '@jeff-aporta/iswc-base/core/code.js';
+import { prettyHtml, softFormat, dedent, formatDiff } from '@jeff-aporta/iswc-base/core/code.min.mjs';
 import type { CodeFormatConfig, NormalizedFormatConfig } from "../schemas/code-format.schemas";
 
 export const DEFAULT_FORMAT: CodeFormatConfig = Object.freeze({

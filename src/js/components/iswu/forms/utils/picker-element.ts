@@ -1,12 +1,12 @@
 // @contexto INDICE.md · src/components/forms/README.md
-import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.js';
-import { computePosition } from '@jeff-aporta/iswc-base/core/position.js';
+import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { computePosition } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import { formatDate, formatTime, splitDateTime, todayISO, toTime } from './date-utils.js';
-import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.js';
-import { registrarTerminos, resolverLocale } from '@jeff-aporta/iswc-base/core/localize.js';
+import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
+import { registrarTerminos, resolverLocale } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import type { PickerPanelDef, PickerField, DefinePickerInputOpts, PickerInputEventos } from "../schemas/picker-element.schemas";
-import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.js';
+import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 
 /**
  * Fábrica de los pickers "campo + panel": iswc-date-input, iswc-time-input,

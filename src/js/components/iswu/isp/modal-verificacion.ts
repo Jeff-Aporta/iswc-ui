@@ -1,5 +1,5 @@
 // @contexto INDICE.md · src/components/isp/modal-verificacion.md
-import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import '../layout/dialog';
 import './text.js';
 import './heading.js';

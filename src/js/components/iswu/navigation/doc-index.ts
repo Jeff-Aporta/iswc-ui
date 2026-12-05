@@ -1,6 +1,6 @@
 // @contexto INDICE.md · src/components/navigation/doc-index.md
 /// <reference lib="dom" />
-import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import type { ItemDocIndex, ResultadoDocIndex, TextosDocIndex } from './schemas/doc-index.schemas.js';
 import css from 'iswc:css';
 import type { DocIndexEventos } from './schemas/doc-index.schemas.js';

@@ -1,6 +1,6 @@
 // @contexto INDICE.md · src/components/actions/button-group.md
-import { emit, upgradeProperties, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { setStringAttr, withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.js';
+import { emit, upgradeProperties, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { setStringAttr, withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import css from 'iswc:css';
 import type { ButtonGroupEventos } from './schemas/button-group.schemas.js';
 

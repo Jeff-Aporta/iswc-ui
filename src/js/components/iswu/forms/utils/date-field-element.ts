@@ -1,12 +1,12 @@
 // @contexto INDICE.md · src/components/forms/README.md
 import { SectionField } from './date-field-core.js';
 import { splitDateTime, uses12Hour } from './date-utils.js';
-import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.js';
-import type { Validez } from '@jeff-aporta/iswc-base/core/schemas/iswc-form-control.schemas.js';
-import { registrarTerminos, resolverLocale, termino } from '@jeff-aporta/iswc-base/core/localize.js';
+import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
+import type { Validez } from '@jeff-aporta/iswc-base/core/schemas/iswc-form-control.schemas.ts';
+import { registrarTerminos, resolverLocale, termino } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import type { DateFieldKind, DefineDateFieldOpts, DateFieldEventos } from "../schemas/date-field-element.schemas";
-import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.js';
+import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 
 /**
  * Fábrica de los campos por secciones: iswc-date-field, iswc-time-field e

@@ -7,7 +7,7 @@
  * Los `Date` solo se usan como aritmética intermedia.
  */
 
-import { formato, resolverLocale } from '@jeff-aporta/iswc-base/core/localize.js';
+import { formato, resolverLocale } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import type { ClockTime, WeekdayLabelsOpts, MonthLabelsOpts, FormatDateOpts, FormatTimeOpts } from "../schemas/date-utils.schemas";
 
 export const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;

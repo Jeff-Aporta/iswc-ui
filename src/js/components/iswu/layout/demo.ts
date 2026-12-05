@@ -1,5 +1,5 @@
 // @contexto INDICE.md · src/components/layout/demo.md
-import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import type { DemoEventos } from './schemas/demo.schemas.js';
 
 /**

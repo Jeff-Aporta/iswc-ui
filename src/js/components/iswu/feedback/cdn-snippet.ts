@@ -1,17 +1,17 @@
 // @contexto INDICE.md · src/components/feedback/cdn-snippet.md
-import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.js';
+import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 
-import { copyText } from '@jeff-aporta/iswc-base/core/dom.js';
+import { copyText } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 
 import {
   resolveRef,
   jsdelivrBase,
-} from '@jeff-aporta/iswc-base/core/cdn-ref.js';
-import { paint } from '@jeff-aporta/iswc-base/core/code.js';
+} from '@jeff-aporta/iswc-base/core/cdn-ref.min.mjs';
+import { paint } from '@jeff-aporta/iswc-base/core/code.min.mjs';
 import { SKILL_DOCS } from './utils/llm-agent-prompt.js';
 import type { SkillDoc } from "./schemas/llm-agent-prompt.schemas.js";
 import '../code/code';
-import { IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+import { IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
 
 /**

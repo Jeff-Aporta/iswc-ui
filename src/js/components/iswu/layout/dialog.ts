@@ -1,7 +1,7 @@
 // @contexto INDICE.md · src/components/layout/dialog.md
 import { ModalBase } from './utils/modal-base.js';
 import { bloquearScroll } from './utils/scroll-lock.js';
-import { define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
 import type { DialogEventos } from './schemas/dialog.schemas.js';
 

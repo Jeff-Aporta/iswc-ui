@@ -1,6 +1,6 @@
 // @contexto INDICE.md · src/components/actions/fab.md
-import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { INTENT } from '@jeff-aporta/iswc-base/core/attrs.js';
+import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { INTENT } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import './button.js';
 import css from 'iswc:css';
 import type { FabEventos } from './schemas/fab.schemas.js';
@@ -70,6 +70,7 @@ import type { FabEventos } from './schemas/fab.schemas.js';
     static override tag = 'iswc-fab';
     declare static events: FabEventos;
     static override css = css;
+
 
     static override observed = [...OBSERVED];
 

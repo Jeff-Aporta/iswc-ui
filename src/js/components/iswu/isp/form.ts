@@ -1,5 +1,5 @@
 // @contexto INDICE.md · src/components/isp/form.md
-import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import '../forms/input';
 import '../forms/textarea';
 import '../forms/select';

@@ -1,10 +1,10 @@
 // @contexto INDICE.md · src/components/actions/speed-dial.md
-import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.js';
+import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 
 import './check-icon-button.js';
-import { clampTo } from '@jeff-aporta/iswc-base/core/dom.js';
-import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.js';
+import { clampTo } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
+import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import css from 'iswc:css';
 import type { SpeedDialEventos } from './schemas/speed-dial.schemas.js';
 

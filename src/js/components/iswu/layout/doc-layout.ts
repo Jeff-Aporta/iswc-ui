@@ -1,8 +1,8 @@
 // @contexto INDICE.md · src/components/layout/doc-layout.md
 /// <reference lib="dom" />
-import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import './split-panel.js';
-import { readIswc, writeIswc } from '@jeff-aporta/iswc-base/core/iswc-storage.js';
+import { readIswc, writeIswc } from '@jeff-aporta/iswc-base/core/iswc-storage.min.mjs';
 import type { EntradaTocDocLayout, FuenteTocDocLayout, PanelesDocLayout, PrefsDocLayout, SplitPanelDocLayout } from './schemas/doc-layout.schemas.js';
 import css from 'iswc:css';
 import type { DocLayoutEventos } from './schemas/doc-layout.schemas.js';

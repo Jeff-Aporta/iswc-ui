@@ -1,8 +1,8 @@
 // @contexto INDICE.md · src/components/feedback/badge.md
-import { withStyleAttrs, INTENT, TONE } from '@jeff-aporta/iswc-base/core/attrs.js';
-import { ocultarSlotsVacios } from '@jeff-aporta/iswc-base/core/dom.js';
+import { withStyleAttrs, INTENT, TONE } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { ocultarSlotsVacios } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 
-import { IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+import { IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
 
 /**

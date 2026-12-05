@@ -1,5 +1,5 @@
 // @contexto INDICE.md · src/components/forms/month-calendar.md
-import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { daysInMonth, isoOf, monthLabels, pad } from './utils/date-utils.js';
 import css from 'iswc:css';
 import type { MonthCalendarEventos } from './schemas/month-calendar.schemas.js';

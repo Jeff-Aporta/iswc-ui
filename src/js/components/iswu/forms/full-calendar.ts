@@ -1,8 +1,8 @@
 // @contexto INDICE.md · src/components/forms/full-calendar.md
-import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.js';
-import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.js';
-import { escapeHtml } from '@jeff-aporta/iswc-base/core/dom.js';
+import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
+import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
+import { escapeHtml } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import type { CalEvent, View, FullCalendarEventos } from "./schemas/full-calendar.schemas.js";
 import css from 'iswc:css';
 

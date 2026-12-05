@@ -1,9 +1,9 @@
 // @contexto INDICE.md · src/components/layout/split-panel.md
-import { emit, upgradeProperties, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.js';
+import { emit, upgradeProperties, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 
-import { getComponentPrefs, setComponentPrefs } from '@jeff-aporta/iswc-base/core/prefs.js';
-import { clampTo } from '@jeff-aporta/iswc-base/core/dom.js';
+import { getComponentPrefs, setComponentPrefs } from '@jeff-aporta/iswc-base/core/prefs.min.mjs';
+import { clampTo } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import css from 'iswc:css';
 
 /**
@@ -74,6 +74,7 @@ import css from 'iswc:css';
   class IswcSplitPanel extends withStyleAttrs(IswcElement) {
     static override tag = 'iswc-split-panel';
     static override css = css;
+
 
     static override observed = [...OBSERVED, 'min-size', 'max-size'];
 

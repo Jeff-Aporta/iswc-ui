@@ -1,6 +1,6 @@
 // @contexto INDICE.md · src/components/forms/date-picker.md
-import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { observarIdioma, resolverLocale, termino } from '@jeff-aporta/iswc-base/core/localize.js';
+import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { observarIdioma, resolverLocale, termino } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import {
   addMonths,
   clampISO,
@@ -90,6 +90,7 @@ import type { DatePickerEventos } from './schemas/date-picker.schemas.js';
     declare static events: DatePickerEventos;
     static override css = css;
     static override deps = ['iswc-button'];
+
 
     static override observed = [...OBSERVED, 'radius', 'border-color', 'bg'];
 

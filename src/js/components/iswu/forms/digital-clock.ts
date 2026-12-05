@@ -1,5 +1,5 @@
 // @contexto INDICE.md · src/components/forms/digital-clock.md
-import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { formatTime, from12Hour, pad, parseTime, to12Hour, toTime, uses12Hour } from './utils/date-utils.js';
 import css from 'iswc:css';
 import type { DigitalClockEventos } from './schemas/digital-clock.schemas.js';
@@ -32,6 +32,7 @@ import type { DigitalClockEventos } from './schemas/digital-clock.schemas.js';
     static override tag = 'iswc-digital-clock';
     declare static events: DigitalClockEventos;
     static override css = css;
+
 
     static override observed = [...OBSERVED, 'clock-height'];
 

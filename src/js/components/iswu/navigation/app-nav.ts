@@ -1,6 +1,6 @@
 // @contexto INDICE.md · src/components/navigation/app-nav.md
-import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.js';
+import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import type { AppNavRow } from './schemas/app-nav.schemas.js';
 import css from 'iswc:css';
 import type { AppNavEventos } from './schemas/app-nav.schemas.js';

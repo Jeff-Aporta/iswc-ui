@@ -1,17 +1,17 @@
 // @contexto INDICE.md · src/components/actions/opciones.md
-import { IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { IswcReactive, prop, state } from '@jeff-aporta/iswc-base/core/iswc-reactive.js';
-import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.js';
-import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.js';
+import { IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { IswcReactive, prop, state } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
+import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
+import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import {
   PLACEMENTS_AUTO,
   abrirCapaModal,
   cerrarCapaModal,
   computePosition,
   createPopupDismiss,
-} from '@jeff-aporta/iswc-base/core/position.js';
+} from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import { bloquearScroll } from '../layout/utils/scroll-lock';
-import type { Placement } from '@jeff-aporta/iswc-base/core/schemas/position.schemas.js';
+import type { Placement } from '@jeff-aporta/iswc-base/core/schemas/position.schemas.ts';
 import css from 'iswc:css';
 import type { ModoOpciones, OpcionOpciones, OpcionesConfirmar, OpcionesEventos } from './schemas/opciones.schemas.js';
 

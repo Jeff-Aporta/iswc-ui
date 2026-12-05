@@ -1,8 +1,8 @@
 // @contexto INDICE.md · src/components/actions/dropdown-item.md
-import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { withStyleAttrs, setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.js';
+import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { withStyleAttrs, setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 
-import { computePosition } from '@jeff-aporta/iswc-base/core/position.js';
+import { computePosition } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import css from 'iswc:css';
 import type { DropdownItemEventos } from './schemas/dropdown-item.schemas.js';
 

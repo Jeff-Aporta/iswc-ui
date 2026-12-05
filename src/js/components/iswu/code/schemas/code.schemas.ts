@@ -6,7 +6,7 @@
  * entradas marcadas con TODO cuando se quiera validación runtime.
  */
 import { z } from "zod";
-import type { HighlightLine as CoreHighlightLine } from "@jeff-aporta/iswc-base/core/schemas/code-highlight.schemas.js";
+import type { HighlightLine as CoreHighlightLine } from "@jeff-aporta/iswc-base/core/schemas/code-highlight.schemas.ts";
 import {
   CodeMarkSchema as CodeMarkDataSchema,
   CodeDocumentSchema as CodeDocumentDataSchema,

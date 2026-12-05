@@ -1,12 +1,12 @@
 // @contexto INDICE.md · src/components/forms/color-picker.md
-import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import './input';
-import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.js';
-import type { Validez } from '@jeff-aporta/iswc-base/core/schemas/iswc-form-control.schemas.js';
-import { computePosition } from '@jeff-aporta/iswc-base/core/position.js';
+import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
+import type { Validez } from '@jeff-aporta/iswc-base/core/schemas/iswc-form-control.schemas.ts';
+import { computePosition } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import type { WindowWithEyeDropper, ColorPickerEventos } from "./schemas/color-picker.schemas.js";
 import css from 'iswc:css';
-import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.js';
+import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 /**
  * <iswc-color-picker> — Selector de color form-associated.
  *

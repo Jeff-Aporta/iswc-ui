@@ -1,10 +1,10 @@
 // @contexto INDICE.md · src/components/forms/slider.md
-import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.js';
-import type { Validez } from '@jeff-aporta/iswc-base/core/schemas/iswc-form-control.schemas.js';
-import { hasSlotted, clampTo, tidyToStep } from '@jeff-aporta/iswc-base/core/dom.js';
+import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
+import type { Validez } from '@jeff-aporta/iswc-base/core/schemas/iswc-form-control.schemas.ts';
+import { hasSlotted, clampTo, tidyToStep } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import css from 'iswc:css';
-import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.js';
+import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import type { SliderEventos } from './schemas/slider.schemas.js';
 /**
  * <iswc-slider> — Control de rango form-associated (vanilla + Shadow DOM).

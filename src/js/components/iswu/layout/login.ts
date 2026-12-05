@@ -1,5 +1,5 @@
 // @contexto INDICE.md · src/components/layout/login.md
-import { upgradeProperties, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+import { upgradeProperties, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 
 import '../forms/input';
 import '../forms/select';

@@ -1,12 +1,12 @@
 // @contexto INDICE.md · src/components/forms/radio-group.md
-import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import './radio.js';
-import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.js';
-import type { Validez } from '@jeff-aporta/iswc-base/core/schemas/iswc-form-control.schemas.js';
-import { setOptionalAttr } from '@jeff-aporta/iswc-base/core/attrs.js';
+import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
+import type { Validez } from '@jeff-aporta/iswc-base/core/schemas/iswc-form-control.schemas.ts';
+import { setOptionalAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import type { IswcRadioElement, RadioGroupEventos } from "./schemas/radio-group.schemas.js";
 import css from 'iswc:css';
-import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.js';
+import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 /**
  * <iswc-radio-group> — Grupo form-associated de <iswc-radio>. El grupo es el dueño
  * del valor: los radios solo avisan con `iswc-radio-select`.

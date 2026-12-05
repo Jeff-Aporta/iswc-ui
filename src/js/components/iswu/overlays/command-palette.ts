@@ -1,10 +1,10 @@
 // @contexto INDICE.md · src/components/overlays/command-palette.md
-import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.js';
-import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.js';
-import { escapeHtml } from '@jeff-aporta/iswc-base/core/dom.js';
+import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
+import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
+import { escapeHtml } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import css from 'iswc:css';
-import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.js';
+import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import type { CommandPaletteEventos } from './schemas/command-palette.schemas.js';
 
 /**

@@ -1,10 +1,10 @@
 // @contexto INDICE.md · src/components/overlays/semantic-search.md
-import { crearNodo } from '@jeff-aporta/iswc-base/core/dom.js';
-import { atributosDe, PropsElement } from '@jeff-aporta/iswc-base/core/props-element.js';
+import { crearNodo } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
+import { atributosDe, PropsElement } from '@jeff-aporta/iswc-base/core/props-element.min.mjs';
 import { SemanticSearchPropsSchema } from './schemas/semantic-search.schemas.js';
 import type { SemanticComando, SemanticPaletaEl, SemanticSearchProps } from './schemas/semantic-search.schemas.js';
 import './command-palette.js';
-import { define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
 
 /**

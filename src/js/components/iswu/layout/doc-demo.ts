@@ -23,7 +23,7 @@ import '../feedback/theme-toggle';
 import '../feedback/palette-selector';
 import '../code/code';
 import type { LoaderLike } from "./schemas/doc-demo.schemas.js";
-import { IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+import { IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import type { DocDemoEventos } from './schemas/doc-demo.schemas.js';
 
 /** CSS del shell vía aliases del loader (apps pueden override con `page-styles`). */

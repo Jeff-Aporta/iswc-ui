@@ -16,11 +16,11 @@ import type {
 import './doc-layout.js';
 import '../navigation/doc-index';
 import '../navigation/pager';
-import '@jeff-aporta/iswc-base/components/helpers/md-render.js';
+import '@jeff-aporta/iswc-base/components/helpers/md-render.min.mjs';
 import '../actions/button-group';
 import './dialog.js';
 import './callout.js';
-import { IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+import { IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
 import type { MdDocsVaultEventos } from './schemas/md-docs-vault.schemas.js';
 

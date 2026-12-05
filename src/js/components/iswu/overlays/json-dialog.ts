@@ -1,7 +1,7 @@
 // @contexto INDICE.md · src/components/overlays/json-dialog.md
-import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { crearNodo } from '@jeff-aporta/iswc-base/core/dom.js';
-import { atributosDe, PropsElement } from '@jeff-aporta/iswc-base/core/props-element.js';
+import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { crearNodo } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
+import { atributosDe, PropsElement } from '@jeff-aporta/iswc-base/core/props-element.min.mjs';
 import { JsonDialogPropsSchema, JsonValidacionSchema } from './schemas/json-dialog.schemas.js';
 import type { JsonBotonEl, JsonDialogoEl, JsonDialogProps, JsonEditorEl, JsonValidacion, JsonDialogEventos } from './schemas/json-dialog.schemas.js';
 import '../layout/dialog';

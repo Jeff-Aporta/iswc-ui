@@ -1,12 +1,12 @@
 // @contexto INDICE.md · src/components/actions/copy-button.md
 import './button.js';
-import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.js';
+import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 
-import { emit, upgradeProperties, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+import { emit, upgradeProperties, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import '../feedback/tooltip';
-import { IswcReactive, prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.js';
-import { copyText } from '@jeff-aporta/iswc-base/core/dom.js';
-import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.js';
+import { IswcReactive, prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
+import { copyText } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
+import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import css from 'iswc:css';
 import type { CopyButtonEventos } from './schemas/copy-button.schemas.js';
 
@@ -91,6 +91,7 @@ import type { CopyButtonEventos } from './schemas/copy-button.schemas.js';
     declare static events: CopyButtonEventos;
     static override css = css;
     static override deps = ['iswc-icon'];
+
 
     static override observed = ['feedback-duration', 'tooltip', 'tooltip-placement'];
 

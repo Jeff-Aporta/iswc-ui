@@ -1,8 +1,8 @@
 // @contexto INDICE.md · src/components/layout/page-header.md
-import { atributosDe, PropsElement } from '@jeff-aporta/iswc-base/core/props-element.js';
+import { atributosDe, PropsElement } from '@jeff-aporta/iswc-base/core/props-element.min.mjs';
 import { PageHeaderPropsSchema } from './schemas/page-header.schemas.js';
 import type { PageHeaderProps } from './schemas/page-header.schemas.js';
-import { define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
 
 /**

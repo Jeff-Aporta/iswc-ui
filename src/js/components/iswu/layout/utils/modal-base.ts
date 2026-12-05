@@ -50,12 +50,12 @@
  * cualquier navegador con Custom Elements.
  */
 
-import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.js';
+import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 
-import { emit } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.js';
-import { abrirCapaModal } from '@jeff-aporta/iswc-base/core/position.js';
-import { cerrarCapaModal } from '@jeff-aporta/iswc-base/core/position.js';
+import { emit } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
+import { abrirCapaModal } from '@jeff-aporta/iswc-base/core/position.min.mjs';
+import { cerrarCapaModal } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import type { ModalBaseCtor, ModalBaseEventos } from "../schemas/modal-base.schemas";
 const BASE_OBSERVED: readonly string[] = ['open', 'label', 'without-header', 'light-dismiss', 'no-backdrop'];
 

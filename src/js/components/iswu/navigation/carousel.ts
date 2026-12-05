@@ -1,7 +1,7 @@
 // @contexto INDICE.md · src/components/navigation/carousel.md
-import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.js';
-import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.js';
+import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
+import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import css from 'iswc:css';
 import type { CarouselEventos } from './schemas/carousel.schemas.js';
 
@@ -78,6 +78,7 @@ import type { CarouselEventos } from './schemas/carousel.schemas.js';
     static override tag = 'iswc-carousel';
     declare static events: CarouselEventos;
     static override css = css;
+
 
     static override observed = [...TG_OBSERVED];
 

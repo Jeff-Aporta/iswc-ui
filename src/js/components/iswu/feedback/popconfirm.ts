@@ -1,8 +1,8 @@
 // @contexto INDICE.md · src/components/feedback/popconfirm.md
-import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.js';
-import { computePosition, createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.js';
-import type { Placement } from '@jeff-aporta/iswc-base/core/schemas/position.schemas.js';
+import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
+import { computePosition, createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
+import type { Placement } from '@jeff-aporta/iswc-base/core/schemas/position.schemas.ts';
 import css from 'iswc:css';
 import type { PopconfirmEventos } from './schemas/popconfirm.schemas.js';
 

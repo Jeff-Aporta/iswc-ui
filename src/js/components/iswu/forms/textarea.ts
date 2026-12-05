@@ -1,12 +1,12 @@
 // @contexto INDICE.md · src/components/forms/textarea.md
-import { emit, upgradeProperties, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.js';
-import { setOptionalAttr } from '@jeff-aporta/iswc-base/core/attrs.js';
-import { hasSlotted } from '@jeff-aporta/iswc-base/core/dom.js';
-import { html } from '@jeff-aporta/iswc-base/core/plantilla.js';
-import type { Resultado } from '@jeff-aporta/iswc-base/core/schemas/plantilla.schemas.js';
+import { emit, upgradeProperties, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
+import { setOptionalAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { hasSlotted } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
+import { html } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
+import type { Resultado } from '@jeff-aporta/iswc-base/core/schemas/plantilla.schemas.ts';
 import css from 'iswc:css';
-import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.js';
+import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import type { TextareaEventos } from './schemas/textarea.schemas.js';
 /**
  * <iswc-textarea> — Área de texto form-associated (vanilla + Shadow DOM).

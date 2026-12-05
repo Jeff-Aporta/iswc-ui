@@ -1,7 +1,7 @@
 // @contexto INDICE.md · src/components/isp/btn-ref.md
-import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.js';
-import type { Validez } from '@jeff-aporta/iswc-base/core/schemas/iswc-form-control.schemas.js';
+import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
+import type { Validez } from '@jeff-aporta/iswc-base/core/schemas/iswc-form-control.schemas.ts';
 import '../forms/input';
 import '../layout/dialog';
 import './catalogo-gen.js';
@@ -15,7 +15,7 @@ import {
 import { _RecordLikeSchema, type _RecordLike } from "./schemas/btn-ref.schemas.js";
 import type { _CatalogLike, _FieldLike, _DialogLike, _CatalogEl } from "./schemas/btn-ref.schemas.js";
 import css from 'iswc:css';
-import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.js';
+import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import type { BtnRefEventos } from './schemas/btn-ref.schemas.js';
 
 /** Input field con attrs custom (label/name/value/etc.). */

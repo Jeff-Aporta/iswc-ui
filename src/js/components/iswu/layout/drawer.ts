@@ -1,8 +1,8 @@
 // @contexto INDICE.md · src/components/layout/drawer.md
 import { ModalBase } from './utils/modal-base.js';
 import { bloquearScroll } from './utils/scroll-lock.js';
-import { define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.js';
+import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import css from 'iswc:css';
 import type { DrawerEventos } from './schemas/drawer.schemas.js';
 

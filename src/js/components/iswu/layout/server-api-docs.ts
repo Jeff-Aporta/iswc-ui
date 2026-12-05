@@ -1,7 +1,7 @@
 // @contexto INDICE.md · src/components/layout/server-api-docs.md
-import { emit, upgradeProperties, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+import { emit, upgradeProperties, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { createSpaState } from './utils/spa-state';
-import { readIswc, removeIswc, writeIswc } from '@jeff-aporta/iswc-base/core/iswc-storage.js';
+import { readIswc, removeIswc, writeIswc } from '@jeff-aporta/iswc-base/core/iswc-storage.min.mjs';
 import type { EstadoSpa, SpaState } from './schemas/spa-state.schemas';
 import {
   ServerApiDocsLoginRespuestaSchema,

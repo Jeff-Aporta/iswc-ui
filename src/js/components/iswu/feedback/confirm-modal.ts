@@ -1,8 +1,8 @@
 // @contexto INDICE.md · src/components/feedback/confirm-modal.md
-import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.js';
-import { abrirCapaModal } from '@jeff-aporta/iswc-base/core/position.js';
-import { cerrarCapaModal } from '@jeff-aporta/iswc-base/core/position.js';
+import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
+import { abrirCapaModal } from '@jeff-aporta/iswc-base/core/position.min.mjs';
+import { cerrarCapaModal } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import css from 'iswc:css';
 import type { ConfirmModalEventos } from './schemas/confirm-modal.schemas.js';
 

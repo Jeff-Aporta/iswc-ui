@@ -1,7 +1,7 @@
 // @contexto INDICE.md · src/components/forms/tenant-selector.md
-import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { crearNodo } from '@jeff-aporta/iswc-base/core/dom.js';
-import { atributosDe, PropsElement } from '@jeff-aporta/iswc-base/core/props-element.js';
+import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { crearNodo } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
+import { atributosDe, PropsElement } from '@jeff-aporta/iswc-base/core/props-element.min.mjs';
 import { TenantSelectorPropsSchema } from './schemas/tenant-selector.schemas.js';
 import type { TenantChangeDetail, TenantSelectEl, TenantSelectorProps, TenantSelectorEventos } from './schemas/tenant-selector.schemas.js';
 import './select.js';

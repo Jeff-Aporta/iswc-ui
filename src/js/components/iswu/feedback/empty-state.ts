@@ -1,10 +1,10 @@
 // @contexto INDICE.md · src/components/feedback/empty-state.md
-import { ocultarSlotsVacios } from '@jeff-aporta/iswc-base/core/dom.js';
-import { atributosDe, PropsElement } from '@jeff-aporta/iswc-base/core/props-element.js';
+import { ocultarSlotsVacios } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
+import { atributosDe, PropsElement } from '@jeff-aporta/iswc-base/core/props-element.min.mjs';
 import { EmptyStatePropsSchema } from './schemas/empty-state.schemas.js';
 import type { EmptyStateProps } from './schemas/empty-state.schemas.js';
 import './spinner.js';
-import { define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
 
 /**

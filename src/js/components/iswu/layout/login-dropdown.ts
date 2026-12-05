@@ -1,6 +1,6 @@
 // @contexto INDICE.md · src/components/layout/login-dropdown.md
-import { emit, upgradeProperties, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { IswcReactive, prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.js';
+import { emit, upgradeProperties, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { IswcReactive, prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import '../actions/dropdown';
 import '../navigation/tab-group';
 import './login.js';

@@ -1,10 +1,10 @@
 // @contexto INDICE.md · src/components/overlays/window.md
-import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.js';
-import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.js';
-import { abrirCapaModal } from '@jeff-aporta/iswc-base/core/position.js';
-import { cerrarCapaModal } from '@jeff-aporta/iswc-base/core/position.js';
-import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.js';
+import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
+import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
+import { abrirCapaModal } from '@jeff-aporta/iswc-base/core/position.min.mjs';
+import { cerrarCapaModal } from '@jeff-aporta/iswc-base/core/position.min.mjs';
+import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import css from 'iswc:css';
 import type { WindowEventos } from './schemas/window.schemas.js';
 

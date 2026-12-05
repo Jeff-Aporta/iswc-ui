@@ -1,9 +1,9 @@
 // @contexto INDICE.md · src/components/forms/file-input.md
-import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.js';
-import type { Validez, ValorFormulario } from '@jeff-aporta/iswc-base/core/schemas/iswc-form-control.schemas.js';
-import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.js';
-import '@jeff-aporta/iswc-base/components/helpers/format-bytes.js';
+import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
+import type { Validez, ValorFormulario } from '@jeff-aporta/iswc-base/core/schemas/iswc-form-control.schemas.ts';
+import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
+import '@jeff-aporta/iswc-base/components/helpers/format-bytes.min.mjs';
 import css from 'iswc:css';
 import type { FileInputEventos } from './schemas/file-input.schemas.js';
 

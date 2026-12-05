@@ -1,7 +1,7 @@
 // @contexto INDICE.md · src/components/navigation/mega-menu.md
-import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
-import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.js';
+import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import type { MegaMenuEventos } from './schemas/mega-menu.schemas.js';
 
 /**

@@ -1,6 +1,6 @@
 // @contexto INDICE.md · src/components/isp/loading-overlay.md
-import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { resolverLocale, termino } from '@jeff-aporta/iswc-base/core/localize.js';
+import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { resolverLocale, termino } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import css from 'iswc:css';
 
 /**
@@ -48,6 +48,7 @@ import css from 'iswc:css';
     static override tag = 'iswc-loading-overlay';
     static override css = css;
     static override deps = ['iswc-spinner'];
+
 
     static override observed = [...OBSERVED, 'backdrop-color', 'indicator-color'];
 

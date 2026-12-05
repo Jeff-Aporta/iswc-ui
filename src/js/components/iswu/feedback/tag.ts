@@ -1,9 +1,9 @@
 // @contexto INDICE.md · src/components/feedback/tag.md
-import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.js';
-import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.js';
-import { ocultarSlotsVacios } from '@jeff-aporta/iswc-base/core/dom.js';
-import { INTENT, TONE } from '@jeff-aporta/iswc-base/core/attrs.js';
+import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
+import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
+import { ocultarSlotsVacios } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
+import { INTENT, TONE } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import css from 'iswc:css';
 import type { TagEventos } from './schemas/tag.schemas.js';
 

@@ -1,8 +1,8 @@
 // @contexto INDICE.md · src/components/navigation/pager.md
-import { emitCancelable, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.js';
-import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.js';
-import { setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.js';
+import { emitCancelable, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
+import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
+import { setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import type { PagerDirection, PagerNavigateDetail } from './schemas/pager.schemas.js';
 import css from 'iswc:css';
 import type { PagerEventos } from './schemas/pager.schemas.js';

@@ -1,5 +1,5 @@
 // @contexto INDICE.md · src/components/forms/duration-picker.md
-import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
 import type { DurationPickerEventos } from './schemas/duration-picker.schemas.js';
 
@@ -35,6 +35,7 @@ import type { DurationPickerEventos } from './schemas/duration-picker.schemas.js
     declare static events: DurationPickerEventos;
     static override css = css;
     static override deps = ['iswc-button'];
+
 
     static override observed = [...OBSERVED, 'bg', 'border-color'];
     #active: HTMLInputElement | null = null;

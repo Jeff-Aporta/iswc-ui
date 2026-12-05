@@ -1,6 +1,6 @@
 // @contexto INDICE.md · src/components/actions/context-menu.md
-import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.js';
+import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import css from 'iswc:css';
 import type { ContextMenuEventos } from './schemas/context-menu.schemas.js';
 

@@ -1,8 +1,8 @@
 // @contexto INDICE.md · src/components/feedback/progress-ring.md
-import { setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.js';
-import { define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.js';
-import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.js';
+import { setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
+import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import css from 'iswc:css';
 
 /**
@@ -38,6 +38,7 @@ import css from 'iswc:css';
   class IswcProgressRing extends IswcReactive {
     static override tag = 'iswc-progress-ring';
     static override css = css;
+
 
     static override observed = [...OBSERVED, 'track-width', 'width', 'track-color', 'color'];
 

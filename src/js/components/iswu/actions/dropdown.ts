@@ -1,10 +1,10 @@
 // @contexto INDICE.md · src/components/actions/dropdown.md
-import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.js';
-import { IswcReactive, prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.js';
-import { computePosition, PLACEMENTS_AUTO, createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.js';
+import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { IswcReactive, prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
+import { computePosition, PLACEMENTS_AUTO, createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import './dropdown-item.js';
-import type { Placement } from "@jeff-aporta/iswc-base/core/schemas/position.schemas.js";
+import type { Placement } from "@jeff-aporta/iswc-base/core/schemas/position.schemas.ts";
 import type { DropdownItemEl, DropdownEventos } from "./schemas/dropdown.schemas.js";
 import css from 'iswc:css';
 

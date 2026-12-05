@@ -1,9 +1,9 @@
 // @contexto INDICE.md · src/components/forms/masked-input.md
-import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
-import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.js';
-import type { Validez } from '@jeff-aporta/iswc-base/core/schemas/iswc-form-control.schemas.js';
+import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
+import type { Validez } from '@jeff-aporta/iswc-base/core/schemas/iswc-form-control.schemas.ts';
 import { apply, isComplete } from './utils/input-tokens.js';
-import { setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.js';
+import { setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import './input.js';
 import css from 'iswc:css';
 import type { MaskedInputEventos } from './schemas/masked-input.schemas.js';

@@ -1,8 +1,8 @@
 // @contexto INDICE.md · src/components/feedback/theme-toggle.md
-import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import '../actions/check-icon-button';
-import { findThemeContainer } from '@jeff-aporta/iswc-base/core/dom.js';
-import { guardarAppCfg } from '@jeff-aporta/iswc-base/core/app-init.js';
+import { findThemeContainer } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
+import { guardarAppCfg } from '@jeff-aporta/iswc-base/core/app-init.min.mjs';
 import type { IswcCheckIconButtonEvent, ThemeChangeDetail, ThemeName, ThemeToggleEventos } from './schemas/theme-toggle.schemas.js';
 import css from 'iswc:css';
 

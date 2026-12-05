@@ -1,10 +1,10 @@
 // @contexto INDICE.md · src/components/layout/scrollspy.md
-import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import {
   getComponentPrefs,
   removeComponentPrefs,
   setComponentPrefs,
-} from '@jeff-aporta/iswc-base/core/prefs.js';
+} from '@jeff-aporta/iswc-base/core/prefs.min.mjs';
 import css from 'iswc:css';
 import type { ScrollspyEventos } from './schemas/scrollspy.schemas.js';
 

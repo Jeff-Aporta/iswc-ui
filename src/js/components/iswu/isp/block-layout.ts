@@ -1,5 +1,5 @@
 // @contexto INDICE.md · src/components/isp/block-layout.md
-import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import {
   applyJsonBody,
   html2json,
@@ -10,7 +10,7 @@ import {
   SCROLL_MEMORY_ATTRS,
   ScrollMemory,
   bindScrollMemoryApi,
-} from '@jeff-aporta/iswc-base/core/prefs.js';
+} from '@jeff-aporta/iswc-base/core/prefs.min.mjs';
 import type { Breakpoint, BreakpointFlags, LerpwFn } from "./schemas/block-layout.schemas.js";
 import css from 'iswc:css';
 import type { BlockLayoutEventos } from './schemas/block-layout.schemas.js';

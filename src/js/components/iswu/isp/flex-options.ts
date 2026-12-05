@@ -5,7 +5,7 @@ import '../actions/dropdown';
 import '../actions/dropdown-item';
 import { paintFlexOptions } from './utils/tree-view-paint-flex-options.js';
 import { type FlexActionEntry } from './schemas/tree-view-paint-flex-options.schemas.js';
-import { IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+import { IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
 
 /**

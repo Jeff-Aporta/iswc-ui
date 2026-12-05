@@ -1,6 +1,6 @@
 // @contexto INDICE.md · src/components/layout/divider.md
-import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.js';
-import { IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
 
 
@@ -30,6 +30,7 @@ import css from 'iswc:css';
   class IswcDivider extends withStyleAttrs(IswcElement) {
     static override tag = 'iswc-divider';
     static override css = css;
+
 
     static override observed = [...OBSERVED, 'color', 'spacing', 'width'];
 

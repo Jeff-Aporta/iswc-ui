@@ -1,5 +1,5 @@
 // @contexto INDICE.md · src/components/isp/confirm-delete.md
-import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import '../forms/input';
 import '../layout/dialog';
 import type { InputLike } from "./schemas/confirm-delete.schemas.js";

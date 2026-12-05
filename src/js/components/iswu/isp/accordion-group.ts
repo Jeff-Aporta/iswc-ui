@@ -1,5 +1,5 @@
 // @contexto INDICE.md · src/components/isp/accordion-group.md
-import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import '../layout/details';
 import css from 'iswc:css';
 import type { AccordionGroupEventos } from './schemas/accordion-group.schemas.js';

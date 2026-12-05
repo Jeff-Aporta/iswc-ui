@@ -6,7 +6,7 @@
  * valores no pasaba nada. Además el naming era legacy: “variant” = color y
  * “appearance” = variant real del componente.
  */
-import '@jeff-aporta/iswc-base/components/media/icon.js';
+import '@jeff-aporta/iswc-base/components/media/icon.min.mjs';
 import type { MountCtx } from "../schemas/button.preview.schemas";
 
 const START_ICONS: Record<string, string> = {

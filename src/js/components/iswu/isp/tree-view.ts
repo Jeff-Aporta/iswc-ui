@@ -1,5 +1,5 @@
 // @contexto INDICE.md · src/components/isp/tree-view.md
-import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import '../actions/button-group';
 import '../actions/check-icon-button';
 import '../actions/dropdown';

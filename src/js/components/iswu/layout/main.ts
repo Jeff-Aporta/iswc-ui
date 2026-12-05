@@ -21,8 +21,8 @@ import {
   SCROLL_MEMORY_ATTRS,
   ScrollMemory,
   bindScrollMemoryApi,
-} from '@jeff-aporta/iswc-base/core/prefs.js';
-import { IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+} from '@jeff-aporta/iswc-base/core/prefs.min.mjs';
+import { IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 
 (() => {
   const TAG = 'iswc-main';

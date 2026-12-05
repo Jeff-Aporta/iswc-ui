@@ -1,5 +1,5 @@
 // @contexto INDICE.md · src/components/forms/pin-input.md
-import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { isOtpAutocomplete, listenWebOtp } from './utils/input-tokens.js';
 import css from 'iswc:css';
 import type { PinInputEventos } from './schemas/pin-input.schemas.js';
@@ -49,6 +49,7 @@ import type { PinInputEventos } from './schemas/pin-input.schemas.js';
     static override tag = 'iswc-pin-input';
     declare static events: PinInputEventos;
     static override css = css;
+
 
     static override observed = [...OBSERVED, 'cell-size', 'gap', 'bg', 'text-color', 'border-color', 'focus-color', 'danger-color'];
 

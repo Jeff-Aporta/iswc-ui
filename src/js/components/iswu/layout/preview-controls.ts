@@ -14,7 +14,7 @@
  *   label   string — header del panel (default: "Atributos").
  */
 import type { OpcionPanel, PanelInfo, ControlPanel, ControlPanelEnriquecido } from "./schemas/preview-controls.schemas.js";
-import { IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+import { IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
 import type { PreviewControlsEventos } from './schemas/preview-controls.schemas.js';
 

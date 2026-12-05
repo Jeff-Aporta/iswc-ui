@@ -1,6 +1,6 @@
 // @contexto INDICE.md · src/components/actions/button.md
-import { applyToneRamp, isCssColorValue, DEFAULT_BUTTON_SHAPE, normalizeButtonShape, DEFAULT_INTENT, ensureDefaultColor } from '@jeff-aporta/iswc-base/core/attrs.js';
-import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+import { applyToneRamp, isCssColorValue, DEFAULT_BUTTON_SHAPE, normalizeButtonShape, DEFAULT_INTENT, ensureDefaultColor } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
 import type { ButtonEventos } from './schemas/button.schemas.js';
 
@@ -136,7 +136,7 @@ import type { ButtonEventos } from './schemas/button.schemas.js';
 
   /** Textos del anuncio de carga en español; otro idioma los pide a `core/localize` (solo entonces se descarga). */
   const TEXTOS = { estadoCargando: 'Cargando', listo: 'Listo' } as const;
-  let localize: Promise<typeof import('@jeff-aporta/iswc-base/core/localize.js')> | null = null;
+  let localize: Promise<typeof import('@jeff-aporta/iswc-base/core/localize.min.mjs')> | null = null;
 
   // Sobre el molde, no `IswcReactive`/`IswcFormControl`: el botón es la pieza más usada del kit y su cierre no puede
   // pesar más que antes de F8 (tope en tests/navegador/carga.test.ts). Sus estados e `internals` son los de siempre, y
@@ -480,7 +480,7 @@ import type { ButtonEventos } from './schemas/button.schemas.js';
       sr.textContent = TEXTOS[clave];
       const lang = (this.closest('[lang]')?.getAttribute('lang') || document.documentElement.lang || navigator.language || 'es').toLowerCase();
       if (lang.startsWith('es')) return;
-      localize ??= import('@jeff-aporta/iswc-base/core/localize.js');
+      localize ??= import('@jeff-aporta/iswc-base/core/localize.min.mjs');
       localize.then(async (m) => {
         await m.cargarIdioma(lang);
         if (sr.textContent === TEXTOS[clave]) sr.textContent = m.termino(lang, clave);

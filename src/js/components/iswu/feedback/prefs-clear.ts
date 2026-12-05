@@ -1,9 +1,9 @@
 // @contexto INDICE.md · src/components/feedback/prefs-clear.md
-import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
+import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import './confirm-modal.js';
-import { clearAllComponentPrefs, peekComponentPrefsRoot } from '@jeff-aporta/iswc-base/core/prefs.js';
-import { leerAppCfg } from '@jeff-aporta/iswc-base/core/app-init.js';
-import { clearIswcStorage, listIswcKeys } from '@jeff-aporta/iswc-base/core/iswc-storage.js';
+import { clearAllComponentPrefs, peekComponentPrefsRoot } from '@jeff-aporta/iswc-base/core/prefs.min.mjs';
+import { leerAppCfg } from '@jeff-aporta/iswc-base/core/app-init.min.mjs';
+import { clearIswcStorage, listIswcKeys } from '@jeff-aporta/iswc-base/core/iswc-storage.min.mjs';
 // Solo tipos: el schema Zod no entra al bundle del CDN (sumaría ~330 KB al componente).
 import type { PrefsClearDetail, PrefsClearScope, PrefsClearEventos } from './schemas/prefs-clear.schemas.js';
 import css from 'iswc:css';
