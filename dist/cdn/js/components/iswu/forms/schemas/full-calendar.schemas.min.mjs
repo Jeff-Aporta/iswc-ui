@@ -1,0 +1,1 @@
+import{z as e}from"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@95ee962f8a8d2458b98b741fb5ff024eec22e5a8/dist/cdn/lib/zod.min.mjs";var i=e.object({id:e.string(),title:e.string(),date:e.string(),start:e.string().optional(),end:e.string().optional(),color:e.string().optional()}),n=e.union([e.literal("month"),e.literal("week"),e.literal("day")]);

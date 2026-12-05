@@ -1,0 +1,1 @@
+import{z as t}from"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@95ee962f8a8d2458b98b741fb5ff024eec22e5a8/dist/cdn/lib/zod.min.mjs";var o=t.intersection(t.custom(()=>!0),t.object({open:t.function({input:[],output:t.void()}),close:t.function({input:[],output:t.void()})})),c=t.object({command:t.object({id:t.string()})});
