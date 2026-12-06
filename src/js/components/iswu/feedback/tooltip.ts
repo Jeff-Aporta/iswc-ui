@@ -2,7 +2,7 @@
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 
-import '@jeff-aporta/iswc-base/components/helpers/floating.min.mjs';
+import '@jeff-aporta/iswc-base/helpers/floating.min.mjs';
 import css from 'iswc:css';
 import type { TooltipEventos } from './schemas/tooltip.schemas.js';
 

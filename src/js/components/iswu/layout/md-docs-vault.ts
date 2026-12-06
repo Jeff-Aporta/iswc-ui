@@ -16,7 +16,7 @@ import type {
 import './doc-layout.js';
 import '../navigation/doc-index';
 import '../navigation/pager';
-import '@jeff-aporta/iswc-base/components/helpers/md-render.min.mjs';
+import '@jeff-aporta/iswc-base/helpers/md-render.min.mjs';
 import '../actions/button-group';
 import './dialog.js';
 import './callout.js';
