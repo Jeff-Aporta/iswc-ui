@@ -19,7 +19,7 @@ import css from 'iswc:css';
 (() => {
   const DIA = 1440;
   const C = 100;
-  const R = 78;
+  const R = 79;
   const NS = 'http://www.w3.org/2000/svg';
 
   const aMin = (s: string | null, def: number): number => {
@@ -52,15 +52,15 @@ import css from 'iswc:css';
         <path part="range" class="range" d=""></path>
         <path class="range-hit" d=""></path>
         <g class="handle handle-start" part="handle handle-start" role="slider" tabindex="0" data-h="start">
-          <circle class="halo" r="14"></circle><circle class="dot" r="9"></circle>
+          <circle class="halo" r="10"></circle><circle class="dot" r="5.5"></circle>
         </g>
         <g class="handle handle-end" part="handle handle-end" role="slider" tabindex="0" data-h="end">
-          <circle class="halo" r="14"></circle><circle class="dot" r="9"></circle>
+          <circle class="halo" r="10"></circle><circle class="dot" r="5.5"></circle>
         </g>
       </svg>
       <div part="center" class="center" aria-live="polite">
         <span class="c-label"></span>
-        <span class="c-rango"></span>
+        <span class="c-rango"><input class="c-in c-in-start" inputmode="numeric" maxlength="5" aria-label="Inicio de la franja (HH:MM)" spellcheck="false"><span class="c-sep">–</span><input class="c-in c-in-end" inputmode="numeric" maxlength="5" aria-label="Fin de la franja (HH:MM)" spellcheck="false"></span>
         <span class="c-dur"></span>
         <span class="c-corta"></span>
       </div>
@@ -104,6 +104,26 @@ import css from 'iswc:css';
       this.#svg.addEventListener('pointermove', this.#onMove);
       this.#svg.addEventListener('pointerup', this.#onUp);
       this.#svg.addEventListener('pointercancel', this.#onUp);
+      // Las horas del centro se escriben a mano (HH:MM o HHMM); Enter o salir del campo confirma, Escape descarta.
+      for (const cls of ['.c-in-start', '.c-in-end']) {
+        const inp = sh.querySelector<HTMLInputElement>(cls)!;
+        const confirmar = (): void => {
+          const raw = inp.value.trim().replace(/^(d{1,2})(d{2})$/, '$1:$2').replace(/^(d{1,2})$/, '$1:00');
+          const m = /^(d{1,2}):(d{2})$/.exec(raw);
+          if (!m || Number(m[1]) > 23 || Number(m[2]) > 59) { this.#render(); return; }
+          const v = Number(m[1]) * 60 + Number(m[2]);
+          const antes = this.value;
+          if (cls === '.c-in-start') this.setAttribute('start', aHora(v)); else this.setAttribute('end', aHora(v));
+          inp.value = aHora(v);
+          if (this.value !== antes) emit(this, 'iswc-change', { start: this.start, end: this.end, minutes: this.minutes });
+        };
+        inp.addEventListener('change', confirmar);
+        inp.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter') { confirmar(); inp.blur(); }
+          if (ev.key === 'Escape') { this.#render(); inp.blur(); }
+        });
+        inp.addEventListener('focus', () => inp.select());
+      }
     }
 
     override onConnected(): void { this.#render(); }
@@ -140,15 +160,15 @@ import css from 'iswc:css';
         const hora = q % 4 === 0;
         const h = q / 4;
         const clase = !hora ? 'tk tk-q' : h % 6 === 0 ? 'tk tk-6' : h % 3 === 0 ? 'tk tk-3' : 'tk tk-1';
-        const [x1, y1] = polar(min, 92);
-        const [x2, y2] = polar(min, hora ? (h % 6 === 0 ? 84 : 87) : 89.5);
+        const [x1, y1] = polar(min, 94);
+        const [x2, y2] = polar(min, hora ? (h % 6 === 0 ? 87 : 89.5) : 91.5);
         const l = document.createElementNS(NS, 'line');
         l.setAttribute('class', clase);
         l.setAttribute('x1', x1.toFixed(2)); l.setAttribute('y1', y1.toFixed(2));
         l.setAttribute('x2', x2.toFixed(2)); l.setAttribute('y2', y2.toFixed(2));
         g.appendChild(l);
         if (hora) {
-          const [tx, ty] = polar(min, 67);
+          const [tx, ty] = polar(min, 66);
           const t = document.createElementNS(NS, 'text');
           t.setAttribute('class', 'lab ' + (h % 6 === 0 ? 'lab-6' : h % 3 === 0 ? 'lab-3' : 'lab-1'));
           t.setAttribute('x', tx.toFixed(2)); t.setAttribute('y', ty.toFixed(2));
@@ -180,7 +200,11 @@ import css from 'iswc:css';
       }
       const sh = this.shadowRoot!;
       sh.querySelector('.c-label')!.textContent = this.getAttribute('label') ?? '';
-      sh.querySelector('.c-rango')!.textContent = `${aHora(s)}–${aHora(e)}`;
+      for (const [cls, v] of [['.c-in-start', s], ['.c-in-end', e]] as const) {
+        const inp = sh.querySelector<HTMLInputElement>(cls)!;
+        if (sh.activeElement !== inp) inp.value = aHora(v);
+        inp.disabled = this.disabled || this.readonly;
+      }
       sh.querySelector('.c-dur')!.textContent = durTxt(span);
       // Versión compacta para tamaños chicos: «11h20», «9h», «45m».
       const hh = Math.floor(span / 60);
