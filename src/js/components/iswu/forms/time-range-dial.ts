@@ -64,7 +64,7 @@ import css from 'iswc:css';
       </svg>
       <div part="center" class="center" aria-live="polite">
         <span class="c-label"></span>
-        <span class="c-rango"><input class="c-in c-in-start" inputmode="numeric" maxlength="5" aria-label="Inicio de la franja (HH:MM)" spellcheck="false"><span class="c-sep">–</span><input class="c-in c-in-end" inputmode="numeric" maxlength="5" aria-label="Fin de la franja (HH:MM)" spellcheck="false"></span>
+        <span class="c-rango"><span class="c-spin"><button type="button" class="c-st" data-campo="start" data-d="1" tabindex="-1" aria-label="Subir Inicio">▴</button><input class="c-in c-in-start" inputmode="numeric" maxlength="5" role="spinbutton" aria-label="Inicio de la franja (HH:MM)" spellcheck="false"><button type="button" class="c-st" data-campo="start" data-d="-1" tabindex="-1" aria-label="Bajar Inicio">▾</button></span><span class="c-sep">–</span><span class="c-spin"><button type="button" class="c-st" data-campo="end" data-d="1" tabindex="-1" aria-label="Subir Fin">▴</button><input class="c-in c-in-end" inputmode="numeric" maxlength="5" role="spinbutton" aria-label="Fin de la franja (HH:MM)" spellcheck="false"><button type="button" class="c-st" data-campo="end" data-d="-1" tabindex="-1" aria-label="Bajar Fin">▾</button></span></span>
         <span class="c-dur"></span>
         <span class="c-corta"></span>
       </div>
@@ -129,10 +129,27 @@ import css from 'iswc:css';
         };
         inp.addEventListener('change', confirmar);
         inp.addEventListener('keydown', (ev) => {
+          // Como un spinbutton nativo: ↑/↓ = step, PageUp/PageDown = 1 h; el foco se queda en el campo.
+          const pasos: Record<string, number> = { ArrowUp: this.step, ArrowDown: -this.step, PageUp: 60, PageDown: -60 };
+          if (ev.key in pasos) { ev.preventDefault(); ev.stopPropagation(); this.#mover(cls === '.c-in-start' ? 'start' : 'end', pasos[ev.key]!); inp.select(); return; }
           if (ev.key === 'Enter') { confirmar(); inp.blur(); }
           if (ev.key === 'Escape') { this.#render(); inp.blur(); }
         });
         inp.addEventListener('focus', () => inp.select());
+      }
+      // Botones ▴▾ de cada hora: un clic = un paso; mantenido, repite (como el spinner de un input number).
+      for (const b of sh.querySelectorAll<HTMLButtonElement>('.c-st')) {
+        let tRep = 0;
+        const parar = (): void => { clearTimeout(tRep); clearInterval(tRep); };
+        b.addEventListener('pointerdown', (ev) => {
+          if (this.#inhabilitado() || this.readonly) return;
+          ev.preventDefault();
+          const campo = b.dataset.campo as 'start' | 'end';
+          const d = Number(b.dataset.d) * this.step;
+          this.#mover(campo, d);
+          tRep = setTimeout(() => { tRep = setInterval(() => this.#mover(campo, d), 70) as unknown as number; }, 380) as unknown as number;
+        });
+        for (const fin of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(fin, parar);
       }
     }
 
@@ -256,8 +273,10 @@ import css from 'iswc:css';
       sh.querySelector('.c-label')!.textContent = this.getAttribute('label') ?? '';
       for (const [cls, v] of [['.c-in-start', s], ['.c-in-end', e]] as const) {
         const inp = sh.querySelector<HTMLInputElement>(cls)!;
-        if (sh.activeElement !== inp) inp.value = aHora(v);
+        if (sh.activeElement !== inp || !inp.matches(':focus-visible') || true) { const sel = sh.activeElement === inp; inp.value = aHora(v); if (sel) inp.select(); }
         inp.disabled = this.#inhabilitado() || this.readonly;
+        inp.setAttribute('aria-valuenow', String(v));
+        inp.setAttribute('aria-valuetext', aHora(v));
       }
       sh.querySelector('.c-dur')!.textContent = durTxt(span);
       // Versión compacta para tamaños chicos: «11h20», «9h», «45m».
@@ -289,6 +308,14 @@ import css from 'iswc:css';
       const dy = ev.clientY - (r.top + r.height / 2);
       const a = (Math.atan2(dx, -dy) + 2 * Math.PI) % (2 * Math.PI);
       return (a / (2 * Math.PI)) * DIA;
+    }
+    /** Suma `d` minutos a un extremo (redondeado al paso) y avisa como un input nativo (input + change). */
+    #mover(campo: 'start' | 'end', d: number): void {
+      const s = this.#s();
+      const e = this.#e();
+      const v = this.#redondear((campo === 'start' ? s : e) + d + DIA);
+      if (campo === 'start') this.#poner(v, e, 'iswc-input'); else this.#poner(s, v, 'iswc-input');
+      emit(this, 'iswc-change', { start: this.start, end: this.end, minutes: this.minutes });
     }
     #redondear(m: number): number { const st = this.step; return ((Math.round(m / st) * st) % DIA + DIA) % DIA; }
 
