@@ -108,8 +108,8 @@ import css from 'iswc:css';
       for (const cls of ['.c-in-start', '.c-in-end']) {
         const inp = sh.querySelector<HTMLInputElement>(cls)!;
         const confirmar = (): void => {
-          const raw = inp.value.trim().replace(/^(d{1,2})(d{2})$/, '$1:$2').replace(/^(d{1,2})$/, '$1:00');
-          const m = /^(d{1,2}):(d{2})$/.exec(raw);
+          const raw = inp.value.trim().replace(/^(\d{1,2})(\d{2})$/, '$1:$2').replace(/^(\d{1,2})$/, '$1:00');
+          const m = /^(\d{1,2}):(\d{2})$/.exec(raw);
           if (!m || Number(m[1]) > 23 || Number(m[2]) > 59) { this.#render(); return; }
           const v = Number(m[1]) * 60 + Number(m[2]);
           const antes = this.value;
