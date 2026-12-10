@@ -36,7 +36,7 @@
     cursor: pointer;
     &:hover:not(:disabled) { background: var(--iswc-control-bg-hover); color: var(--iswc-text, inherit); }
     /* El botón del kit trae relleno y fondo de marca: aquí es un ícono discreto dentro del campo. */
-    &::part(base) {
+    &::part(button) {
       min-width: 0;
       min-height: 0;
       width: 100%;

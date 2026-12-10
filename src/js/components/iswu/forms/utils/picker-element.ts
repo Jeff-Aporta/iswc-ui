@@ -230,7 +230,7 @@ export function definePickerInput({
         field.setAttribute('part', `field ${which}`);
         field.dataset.which = which;
         const trigger = document.createElement('iswc-button') as HTMLElement & { variant?: string };
-        trigger.variant = 'plain';
+        trigger.setAttribute('variant', 'plain');
         trigger.className = 'trigger';
         trigger.setAttribute('part', 'trigger');
         trigger.setAttribute('slot', 'end');
@@ -280,8 +280,8 @@ export function definePickerInput({
 
       const mkAct = (act: string, variant = 'plain', color = 'neutral'): HTMLElement => {
         const b = document.createElement('iswc-button') as HTMLElement & { variant?: string; color?: string };
-        b.variant = variant;
-        if (color !== 'neutral') b.color = color;
+        b.setAttribute('variant', variant);
+        if (color !== 'neutral') b.setAttribute('color', color);
         b.className = 'act';
         b.dataset.act = act;
         return b;
