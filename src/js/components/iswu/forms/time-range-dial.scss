@@ -94,5 +94,9 @@
 @container (min-width: 10em) { .lab-3 { display: inline; } .c-label { display: block; } }
 @container (min-width: 16em) { .lab-1 { display: inline; } .lab { font-size: 11px; } .lab-6 { font-size: 13px; } }
 
-:host([disabled]) .base { @include deshabilitado(.6); }
-:host([disabled]) .handle, :host([readonly]) .handle, :host([disabled]) .range-hit, :host([readonly]) .range-hit { cursor: default; }
+/* Colores del kit: color="brand|info|success|warning|danger|neutral" (o --iswc-dial-range a mano). */
+@each $c in brand, info, success, warning, danger, neutral {
+  :host([color="#{$c}"]) { --iswc-dial-range: var(--iswc-color-#{$c}-strong, var(--iswc-color-#{$c}, var(--iswc-accent))); }
+}
+:host([data-inhabilitado]) .base { @include deshabilitado(.6); }
+:host([data-inhabilitado]) .handle, :host([readonly]) .handle, :host([data-inhabilitado]) .range-hit, :host([readonly]) .range-hit { cursor: default; }

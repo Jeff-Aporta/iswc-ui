@@ -11,8 +11,12 @@ import css from 'iswc:css';
  * En el centro va la información de la franja. Mide `var(--iswc-dial-size, 3em)`: escala con el
  * font-size del contexto; marcas, rótulos y texto central se adaptan al tamaño (container queries).
  *
- * Atributos: start, end (HH:MM) · step (minutos, def. 15) · label · disabled · readonly
- * Propiedad: value = "HH:MM-HH:MM"
+ * Atributos: start, end (HH:MM) · step (minutos, def. 15) · label · color (brand|info|success|warning|danger|neutral)
+ *            name · required · disabled · readonly
+ * Control de FORMULARIO estándar (form-associated): entra en FormData con su `name` como "HH:MM-HH:MM", respeta
+ * `required` (vacío = sin start/end), `disabled` (también por <fieldset disabled>), reset del form y
+ * checkValidity/reportValidity/setCustomValidity. Propiedades: value ("HH:MM-HH:MM"), valueAsObject
+ * ({ start, end, minutes }), defaultValue, form, validity, validationMessage, willValidate.
  * Eventos: iswc-input { start, end, minutes } mientras se arrastra · iswc-change { start, end, minutes } al soltar
  * Parts: base, face, track, range, handle, handle-start, handle-end, center, tooltip
  */
@@ -70,7 +74,12 @@ import css from 'iswc:css';
   class IswcTimeRangeDial extends IswcElement {
     static override tag = 'iswc-time-range-dial';
     static override css = css;
-    static override observed = ['start', 'end', 'step', 'label', 'disabled', 'readonly'];
+    static override observed = ['start', 'end', 'step', 'label', 'disabled', 'readonly', 'required', 'name', 'color'];
+    static formAssociated = true;
+    #int: ElementInternals | null = null;
+    #fsDisabled = false;
+    #inicial: { s: string | null; e: string | null } | null = null;
+    #mensajePropio = '';
 
     #svg!: SVGSVGElement;
     #range!: SVGPathElement;
@@ -83,6 +92,7 @@ import css from 'iswc:css';
 
     constructor() {
       super();
+      try { this.#int = this.attachInternals(); } catch { this.#int = null; }
       const sh = this.shadowRoot!;
       sh.appendChild(TEMPLATE.content.cloneNode(true));
       this.#svg = sh.querySelector('svg')!;
@@ -126,7 +136,10 @@ import css from 'iswc:css';
       }
     }
 
-    override onConnected(): void { this.#render(); }
+    override onConnected(): void {
+      if (!this.#inicial) this.#inicial = { s: this.getAttribute('start'), e: this.getAttribute('end') };
+      this.#render();
+    }
     override onAttributeChanged(): void { this.#render(); }
 
     /* ── API ── */
@@ -144,6 +157,43 @@ import css from 'iswc:css';
     set step(v: number) { this.setAttribute('step', String(v)); }
     /** Duración de la franja en minutos (inicio = fin se toma como 24 h). */
     get minutes(): number { return tramo(this.#s(), this.#e()) || DIA; }
+    get valueAsObject(): { start: string; end: string; minutes: number } | null {
+      return this.#vacio() ? null : { start: this.start, end: this.end, minutes: this.minutes };
+    }
+    get defaultValue(): string { const i = this.#inicial; return i && i.s && i.e ? `${i.s}-${i.e}` : ''; }
+    get name(): string { return this.getAttribute('name') ?? ''; }
+    set name(v: string) { this.setAttribute('name', v); }
+    get required(): boolean { return this.hasAttribute('required'); }
+    set required(v: boolean) { this.toggleAttribute('required', !!v); }
+    get form(): HTMLFormElement | null { return this.#int?.form ?? null; }
+    get validity(): ValidityState | undefined { return this.#int?.validity; }
+    get validationMessage(): string { return this.#int?.validationMessage ?? ''; }
+    get willValidate(): boolean { return this.#int?.willValidate ?? false; }
+    checkValidity(): boolean { this.#sincronizar(); return this.#int?.checkValidity() ?? true; }
+    reportValidity(): boolean { this.#sincronizar(); return this.#int?.reportValidity() ?? true; }
+    setCustomValidity(m: string): void { this.#mensajePropio = m ?? ''; this.#sincronizar(); }
+    formResetCallback(): void {
+      const i = this.#inicial;
+      if (i?.s) this.setAttribute('start', i.s); else this.removeAttribute('start');
+      if (i?.e) this.setAttribute('end', i.e); else this.removeAttribute('end');
+    }
+    formDisabledCallback(d: boolean): void { this.#fsDisabled = d; this.#render(); }
+    formStateRestoreCallback(v: string | File | FormData | null): void { if (typeof v === 'string') this.value = v; }
+    #vacio(): boolean { return !this.hasAttribute('start') || !this.hasAttribute('end'); }
+    /** Entrega el valor al <form> y recalcula la validez (como un input nativo). */
+    #sincronizar(): void {
+      const i = this.#int;
+      if (!i) return;
+      try {
+        i.setFormValue(this.#vacio() ? null : this.value);
+        const ancla = this.#hs as unknown as HTMLElement;
+        if (this.#inhabilitado()) i.setValidity({});
+        else if (this.#mensajePropio) i.setValidity({ customError: true }, this.#mensajePropio, ancla);
+        else if (this.required && this.#vacio()) i.setValidity({ valueMissing: true }, 'Elige una franja', ancla);
+        else i.setValidity({});
+      } catch { /* motor sin form-associated */ }
+    }
+    #inhabilitado(): boolean { return this.disabled || this.#fsDisabled; }
     get disabled(): boolean { return this.hasAttribute('disabled'); }
     set disabled(v: boolean) { this.toggleAttribute('disabled', !!v); }
     get readonly(): boolean { return this.hasAttribute('readonly'); }
@@ -196,14 +246,18 @@ import css from 'iswc:css';
         g.setAttribute('aria-valuemax', String(DIA - 1));
         g.setAttribute('aria-valuenow', String(m));
         g.setAttribute('aria-valuetext', aHora(m));
-        g.setAttribute('tabindex', this.disabled ? '-1' : '0');
+        g.setAttribute('tabindex', this.#inhabilitado() ? '-1' : '0');
+        g.setAttribute('aria-disabled', String(this.#inhabilitado()));
+        g.setAttribute('aria-readonly', String(this.readonly));
       }
+      this.toggleAttribute('data-inhabilitado', this.#inhabilitado());
+      this.#sincronizar();
       const sh = this.shadowRoot!;
       sh.querySelector('.c-label')!.textContent = this.getAttribute('label') ?? '';
       for (const [cls, v] of [['.c-in-start', s], ['.c-in-end', e]] as const) {
         const inp = sh.querySelector<HTMLInputElement>(cls)!;
         if (sh.activeElement !== inp) inp.value = aHora(v);
-        inp.disabled = this.disabled || this.readonly;
+        inp.disabled = this.#inhabilitado() || this.readonly;
       }
       sh.querySelector('.c-dur')!.textContent = durTxt(span);
       // Versión compacta para tamaños chicos: «11h20», «9h», «45m».
@@ -247,7 +301,7 @@ import css from 'iswc:css';
     }
 
     #onDown = (ev: PointerEvent): void => {
-      if (this.disabled || this.readonly || ev.button > 0) return;
+      if (this.#inhabilitado() || this.readonly || ev.button > 0) return;
       const t = ev.currentTarget as Element;
       const h = (t as HTMLElement).dataset?.h as 'start' | 'end' | undefined;
       const m = this.#minutoEn(ev);
@@ -286,7 +340,7 @@ import css from 'iswc:css';
     };
 
     #onKey = (ev: KeyboardEvent): void => {
-      if (this.disabled || this.readonly) return;
+      if (this.#inhabilitado() || this.readonly) return;
       const h = (ev.currentTarget as HTMLElement).dataset.h as 'start' | 'end';
       const actual = h === 'start' ? this.#s() : this.#e();
       const st = this.step;
@@ -296,6 +350,7 @@ import css from 'iswc:css';
       };
       if (!(ev.key in mapa)) return;
       ev.preventDefault();
+      ev.stopPropagation();
       const v = this.#redondear(mapa[ev.key]!);
       if (h === 'start') this.#poner(v, this.#e(), 'iswc-change');
       else this.#poner(this.#s(), v, 'iswc-change');
