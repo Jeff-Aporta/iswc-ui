@@ -105,9 +105,16 @@ import type { DigitalClockEventos } from './schemas/digital-clock.schemas.js';
       return parseTime(Number.isFinite(n) ? String(n) : raw) as TimeParts | null;
     }
 
+    /**
+     * Centra la opción elegida de cada columna DENTRO de su columna (scrollTop), sin mover la página ni el diálogo
+     * que la contiene (antes era scrollIntoView, que desplazaba a los ancestros). Si la columna aún no tiene medidas
+     * (el panel está en un diálogo cerrado) no hace nada: quien abre el panel la vuelve a llamar (picker-element).
+     */
     scrollToSelection(): void {
       for (const col of this.#base.querySelectorAll<HTMLElement>('.col, .list')) {
-        col.querySelector<HTMLElement>('[data-selected]')?.scrollIntoView({ block: 'center' });
+        const sel = col.querySelector<HTMLElement>('[data-selected]');
+        if (!sel || !col.clientHeight) continue;
+        col.scrollTop = Math.max(0, sel.offsetTop - col.offsetTop - (col.clientHeight - sel.offsetHeight) / 2);
       }
     }
 

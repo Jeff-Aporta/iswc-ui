@@ -147,10 +147,19 @@ export function definePickerInput({
 
     get open(): boolean { return this.#open; }
 
-    get color(): 'mobile' | 'desktop' { return this.getAttribute('color') === 'mobile' ? 'mobile' : 'desktop'; }
-    set color(v: 'mobile' | 'desktop') { this.setAttribute('color', v); }
+    /**
+     * VARIANTE RESPONSIVE (10-dic-2026): `color="mobile"` o `color="desktop"` la fijan; sin atributo (o `color="auto"`)
+     * se elige SOLA al abrir: móvil en pantallas táctiles o angostas (`(pointer: coarse), (max-width: 48em)`), escritorio
+     * en el resto. Un mismo campo sirve así en PC, tablet y celular sin código del consumidor.
+     */
+    get color(): 'mobile' | 'desktop' | 'auto' { const c = this.getAttribute('color'); return c === 'mobile' || c === 'desktop' ? c : 'auto'; }
+    set color(v: 'mobile' | 'desktop' | 'auto') { this.setAttribute('color', v); }
 
-    get variant(): 'mobile' | 'desktop' { return this.color; }
+    get variant(): 'mobile' | 'desktop' {
+      const c = this.color;
+      if (c !== 'auto') return c;
+      return typeof matchMedia === 'function' && matchMedia('(pointer: coarse), (max-width: 48em)').matches ? 'mobile' : 'desktop';
+    }
 
     /** Barra de acciones: obligatoria en móvil, opcional en escritorio. */
     get actionBar(): boolean { return this.variant === 'mobile' || this.hasAttribute('action-bar'); }
@@ -180,7 +189,11 @@ export function definePickerInput({
       for (const t of this.#triggers) t.setAttribute('aria-expanded', 'true');
       if (!this.#dialog.open) this.#dialog.showModal();
       this.#capa.attach();
+      this.#syncActions();
+      this.#syncToolbar();
       this.#reposition();
+      // Con el diálogo ya abierto las columnas tienen medidas: se centra la hora/fecha elegida (antes abría en 00).
+      requestAnimationFrame(() => { for (const el of this.#panelEls) (el as unknown as { scrollToSelection?: () => void }).scrollToSelection?.(); });
       queueMicrotask(() => this.#panelEls[0]?.focus?.({ preventScroll: true }));
       emit(this, 'iswc-show', {});
     }

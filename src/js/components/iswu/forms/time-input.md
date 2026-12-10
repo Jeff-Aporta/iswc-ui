@@ -113,6 +113,15 @@ No expone.
 
 No declara integración form-associated propia en este módulo.
 
+## Responsive: PC, tablet y celular
+
+Sin atributo `color` (o con `color="auto"`) el campo elige su variante **al abrir**: en pantallas táctiles o de menos
+de 48em usa la **móvil** (panel centrado, fondo atenuado, barra Limpiar · Ahora · Cancelar · Aceptar que espera a
+Aceptar); en el resto, la de **escritorio** (panel junto al campo). `color="mobile"` o `color="desktop"` la fijan.
+El panel móvil nunca es más ancho que la pantalla (`min(92vw, 24em)`) y los botones bajan de línea si no caben. Al
+abrir, las columnas se centran en la hora elegida. Vale igual para `iswc-date-input`, `iswc-date-time-input` e
+`iswc-date-range-input` (comparten el panel).
+
 ## Comportamiento
 
 Documentación de cabecera preservada desde fuente:

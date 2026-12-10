@@ -81,6 +81,11 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
+      /* Cabe en cualquier celular: nunca más ancho que la pantalla (10-dic-2026). */
+      box-sizing: border-box;
+      width: min(92vw, 24em);
+      max-height: 92vh;
+      overflow: auto;
     }
   }
 
@@ -118,6 +123,7 @@
 
   .actions {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.35em;
     margin-top: 0.5em;
@@ -127,6 +133,12 @@
 
   .spacer {
     flex: 1;
+  }
+
+  /* En móvil los botones de la barra se reparten el ancho y bajan de línea si no caben. */
+  .panel[data-color="mobile"] .actions > :not(.spacer) {
+    flex: 1 1 auto;
+    min-inline-size: 0;
   }
 
   .act {
