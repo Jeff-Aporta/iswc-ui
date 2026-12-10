@@ -62,6 +62,7 @@ import css from 'iswc:css';
         <span class="c-label"></span>
         <span class="c-rango"></span>
         <span class="c-dur"></span>
+        <span class="c-corta"></span>
       </div>
       <div part="tooltip" class="tip" role="tooltip" hidden></div>
     </div>`;
@@ -181,6 +182,10 @@ import css from 'iswc:css';
       sh.querySelector('.c-label')!.textContent = this.getAttribute('label') ?? '';
       sh.querySelector('.c-rango')!.textContent = `${aHora(s)}–${aHora(e)}`;
       sh.querySelector('.c-dur')!.textContent = durTxt(span);
+      // Versión compacta para tamaños chicos: «11h20», «9h», «45m».
+      const hh = Math.floor(span / 60);
+      const mm = span % 60;
+      sh.querySelector('.c-corta')!.textContent = hh ? hh + 'h' + (mm ? String(mm).padStart(2, '0') : '') : mm + 'm';
       this.title = `${this.getAttribute('label') ? this.getAttribute('label') + ': ' : ''}${aHora(s)} → ${aHora(e)} (${durTxt(span)})`;
       if (this.#arrastre || !this.#tip.hidden) {
         const h = this.#arrastre?.h === 'end' ? 'end' : this.#arrastre?.h === 'start' ? 'start' : (this.#tip.dataset.h as 'start' | 'end');
