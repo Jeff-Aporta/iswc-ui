@@ -51,7 +51,7 @@
 }
 .c-label { font-size: 5cqi; color: var(--iswc-text-dim, inherit); text-transform: uppercase; letter-spacing: .04em; }
 .c-rango { font-size: 7.5cqi; font-weight: 600; white-space: nowrap; }
-.c-dur { font-size: 6cqi; color: var(--iswc-text-dim, inherit); }
+.c-dur { white-space: nowrap; font-size: 6cqi; color: var(--iswc-text-dim, inherit); }
 
 .tip {
   position: absolute; z-index: 2; translate: -50% calc(-100% - 0.9em);
@@ -68,13 +68,13 @@
 @container (max-width: 4.5em) {
   .lab, .tk-q, .tk-1 { display: none; }
   .c-rango, .c-label { display: none; }
-  .c-dur { font-size: 26cqi; font-weight: 700; color: inherit; }
+  .c-dur { font-size: 22cqi; font-weight: 700; color: inherit; letter-spacing: -0.02em; }
   .track, .range { stroke-width: 18; }
 }
 @container (min-width: 4.5em) and (max-width: 8em) {
   .lab, .tk-q { display: none; }
   .c-rango { display: none; }
-  .c-dur { font-size: 18cqi; font-weight: 600; color: inherit; }
+  .c-dur { font-size: 15cqi; font-weight: 600; color: inherit; }
 }
 @container (min-width: 10em) { .lab-3 { display: inline; } .c-label { display: block; } }
 @container (min-width: 16em) { .lab-1 { display: inline; } .lab { font-size: 11px; } .lab-6 { font-size: 13px; } }
